@@ -59,7 +59,7 @@ LEXICON是单词所属的词库,即在界面显示的词库.
 VOCABULARY_ID是json使用的词库前缀,必须保证`f"{VOCABULARY_ID}{intId}"`能够组合成合法的UIString键.  
 VOCABULARY_SIZE是词库大小.  
 # 更新配置
-需要在CET46Panel中配置是否启用新遗物的键.参见[BaseMod-Mod Config and Panel](https://github.com/daviscook477/BaseMod/wiki/Mod-Config-and-Panel)
+需要在CET46Panel中配置是否启用新遗物的键.参见[BaseMod-Mod Config and Panel](https://github.com/daviscook477/BaseMod/wiki/Mod-Config-and-Panel).  
 以CET6为例,其对应属性是loadCET6.
 对于所有应该重新启动游戏才能够更新的设置,需要额外在CET46Settings内配置.  
 ```java
