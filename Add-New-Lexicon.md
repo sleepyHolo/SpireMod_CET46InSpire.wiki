@@ -51,13 +51,15 @@ public class CET6QuizAction  extends QuizAction {
     static {
         LEXICON = "CET6";
         VOCABULARY_ID = "CET46:CET6_";
-        VOCABULARY_SIZE = Integer.parseInt(CardCrawlGame.languagePack.getUIString("CET46:CET6_info").TEXT[0]);
+        // do not use:
+        // VOCABULARY_SIZE = Integer.parseInt(CardCrawlGame.languagePack.getUIString("CET46:CET6_info").TEXT[0]);
+        VOCABULARY_SIZE = CET46Settings.VOCABULARY_SIZE 
     }
 }
 ```
 LEXICON是单词所属的词库,即在界面显示的词库.  
 VOCABULARY_ID是json使用的词库前缀,必须保证`f"{VOCABULARY_ID}{intId}"`能够组合成合法的UIString键.  
-VOCABULARY_SIZE是词库大小.  
+VOCABULARY_SIZE是词库大小.请注意应该检查是否所使用的字段对应的json文件存在,故推荐在CET46Settings中定义并仅在此处调用.参见v0.4.1的崩溃情况.  
 # 更新配置
 需要在CET46Panel中配置是否启用新遗物的键.参见[BaseMod-Mod Config and Panel](https://github.com/daviscook477/BaseMod/wiki/Mod-Config-and-Panel).  
 以CET6为例,其对应属性是loadCET6.
