@@ -11,6 +11,7 @@
 }
 ```
 请尽量避免键名称冲突,这可能导致词库缩水或由于ArrayList范围过大导致的游戏崩溃.  
+## CET词库格式
 余下数据是具体的单词数据,其键使用`f"{词库前缀}{id}"`. id为0至词库单词总数-1,词库前缀可随意规定,请同样小心名称冲突(虽然这里的冲突理论上不会导致游戏崩溃).TEXT[0]是单词本身,而余下是此单词的释义.释义不允许不存在,否则会导致游戏崩溃.作为一个例子:
 ```json
 "CET46:CET4_3": {
@@ -23,7 +24,10 @@
 }
 ```
 换行使用'\n'而非STS通常的' NL '.建议每行宽度16字符,不超过两行,否则将超出button大小.  
+## JLPT词库格式
+由于JLPT拥有两种考察选项, 因此程序对词库的解释有所不同, 但依然是采用UIString进行读取的.  
 # 添加遗物
+**此部分内容已经过时**  
 遗物部分直接继承CETRelic,实现所有遗物基础的`getUpdatedDescription`和`makeCopy`即可.惯例在玩家打出卡牌时触发测验.  
 ```java
 @Override
@@ -37,6 +41,7 @@ public void onPlayCard(AbstractCard card, AbstractMonster m) {
 Action见后.  
 遗物使用的图片可以在ImageElements类的`initialize`方法通过`ImageMaster.loadImage`添加,也可以在创建时直接load(即不额外注册).  
 # 添加行为
+**此部分相对dev分支已经过时**  
 测验行为继承QuizAction即可.  
 ```java
 public class CET6QuizAction  extends QuizAction {
@@ -61,6 +66,7 @@ LEXICON是单词所属的词库,即在界面显示的词库.
 VOCABULARY_ID是json使用的词库前缀,必须保证`f"{VOCABULARY_ID}{intId}"`能够组合成合法的UIString键.  
 VOCABULARY_SIZE是词库大小.请注意应该检查是否所使用的字段对应的json文件存在,故推荐在CET46Settings中定义并仅在此处调用.参见v0.4.1的崩溃情况.  
 # 更新配置
+**此部分相对dev分支已经过时**  
 需要在CET46Panel中配置是否启用新遗物的键.参见[BaseMod-Mod Config and Panel](https://github.com/daviscook477/BaseMod/wiki/Mod-Config-and-Panel).  
 以CET6为例,其对应属性是loadCET6.
 对于所有应该重新启动游戏才能够更新的设置,需要额外在CET46Settings内配置.  
@@ -98,30 +104,8 @@ public class CET46Settings {
 需要避免在游戏中遇到未加载的字段,因此即使玩家设置四级词汇出现率为0也应该加载四级词汇(由于四级词汇出现率可以在游戏进行中调整而不必重启游戏).  
 对于在游戏过程中判定是否启用某个遗物,则应该检查CET46Settings中的属性.这是基于这样的逻辑:首先,CET46Panel的属性可以在游戏中调整,因此对于需要词库的处理,检查这里的字段是不安全的,这时必须检查CET46Settings的相应属性.但是,由于CET46Settings在`receivePostInitialize`方法中初始化,故在模组加载中的属性检查将永远返回默认值.这导致初始化时需要检定的字段是CET46Panel的属性.  
 # 更新事件选项
-首先,在CallOfCETEvent.BookEnum中加入表征新书的字段(叫什么名字都行,反正不靠名字来检查).  
-随后,在`checkBookAvailable`方法的switch中增加相应书的启用检定,例如:
-```java
-public static boolean checkBookAvailable(BookEnum b) {
-    switch (b) {
-        case CET4:
-            return CET46Settings.CET4Available;  // 返回CET46Settings中的检查属性
-        // ..
-    }
-    // ..
-}
-```
-在`getBookOption`方法的switch增加相应书的事件选项字符串:  
-```java
-// ..
-case CET4:
-    return eventStrings.OPTIONS[4];
-```
-当然,你需要确保字符串存在.  
-在`getBookRelic`方法的switch增加相应书的事件选择后获得的遗物:  
-```java
-case CET4:
-    return RelicLibrary.getRelic(BookOfCET4.ID).makeCopy();
-```
+仅需在CallOfCETEvent.BookEnum中加入表征新书的字段(请注意已经更新的命名规则, 字段对应的遗物**必须**是CET46:NAME_relic).  
+加入新字段后,CallOfCETEvent将按照命名规则自动寻找对应的遗物并基于遗物的名称自行决定选项的显示内容.
 # 完结撒花
 你成功增加了一个词库!  
 <small>(就是这样,应该吧,希望我没有忘记什么(小声bb))</small>
